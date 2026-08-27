@@ -9,4 +9,6 @@ public class Tenant
     public string? ContactEmail { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+    public ICollection<Customer> Customers { get; set; } = new List<Customer>();
 }
