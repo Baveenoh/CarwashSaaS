@@ -43,5 +43,18 @@ app.MapGet("/api/tenants", async (CarwashDbContext db) =>
 
     return Results.Ok(tenants);
 });
+// Get Tenant by ID
+app.MapGet("/api/tenants/{id:guid}", async (
+    Guid id,
+    CarwashDbContext db) =>
+{
+    var tenant = await db.Tenants.FindAsync(id);
 
+    if (tenant is null)
+    {
+        return Results.NotFound();
+    }
+
+    return Results.Ok(tenant);
+});
 app.Run();
